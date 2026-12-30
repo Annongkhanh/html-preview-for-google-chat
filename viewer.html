@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HTML preview</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; background: Canvas; height: 100vh; display: flex; flex-direction: column; font: 14px system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid #8884; }
+    #name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    #status { padding: 24px 16px; margin: 0; }
+    iframe { flex: 1; border: 0; background: #fff; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="name"></span>
+    <button id="google" hidden>Open Google's preview</button>
+    <button id="download" hidden>Download</button>
+    <button id="close" hidden>Close (Esc)</button>
+  </header>
+  <p id="status" role="status">Loading…</p>
+  <iframe id="frame" title="HTML file" hidden></iframe>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
