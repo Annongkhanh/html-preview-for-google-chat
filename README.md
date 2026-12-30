@@ -7,6 +7,7 @@ Without it, clicking an `.html` file in Chat shows its source code.
 
 - Click an `.html` file to open it on top of Chat, in the same tab.
 - Press `Esc` or click **Close** to go back.
+- Click **Open in new tab** to view the file in its own tab.
 - Click **Download** to save the file.
 
 ## Install

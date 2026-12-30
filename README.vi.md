@@ -7,6 +7,7 @@ Nếu không có tiện ích này, khi bấm vào file `.html` trong Chat, bạn
 
 - Bấm vào file `.html` để mở ngay trên Chat, trong cùng một tab.
 - Nhấn `Esc` hoặc bấm **Close** để quay lại.
+- Bấm **Open in new tab** để xem file trong một tab riêng.
 - Bấm **Download** để tải file về.
 
 ## Cài đặt

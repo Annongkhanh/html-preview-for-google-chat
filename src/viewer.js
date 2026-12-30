@@ -2,11 +2,18 @@ const $ = (id) => document.getElementById(id);
 const DRIVE_VIEWER = 'https://drive.google.com/viewer/';
 
 // Inside Chat this page is an overlay that can be closed; otherwise it is a tab.
-if (parent !== window) {
+const isOverlay = parent !== window;
+
+if (isOverlay) {
   const tellChat = (message) => parent.postMessage(message, 'https://chat.google.com');
   $('close').hidden = false;
   $('close').onclick = () => tellChat('close');
   $('google').onclick = () => tellChat('google');
+  $('new-tab').hidden = false;
+  $('new-tab').onclick = async () => {
+    await chrome.tabs.create({ url: location.href });
+    tellChat('close');
+  };
   addEventListener('keydown', (event) => event.key === 'Escape' && tellChat('close'));
   addEventListener('message', (event) => {
     if (event.source === $('frame').contentWindow && event.data === 'close') tellChat('close');
@@ -27,7 +34,7 @@ if (file) {
     render(html);
   } catch (error) {
     console.error(error);
-    $('google').hidden = !file.clicked;
+    $('google').hidden = !(isOverlay && file.clicked);
     $('status').textContent = `Could not load this file (${error.message}). Use the buttons above instead.`;
   }
 } else {
