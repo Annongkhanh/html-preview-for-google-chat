@@ -5,10 +5,19 @@
 Tiện ích Chrome giúp hiển thị file `.html` trong Google Chat thành trang web hoàn chỉnh.
 Nếu không có tiện ích này, khi bấm vào file `.html` trong Chat, bạn chỉ thấy mã nguồn.
 
-- Bấm vào file `.html` để mở ngay trên Chat, trong cùng một tab.
-- Nhấn `Esc` hoặc bấm **Close** để quay lại.
-- Bấm **Open in new tab** để xem file trong một tab riêng.
+- Bấm vào file `.html` để mở trong tab mới.
+- Nếu không muốn rời Chat, bạn có thể mở file ngay trên Chat. Xem phần
+  [Tùy chọn](#tùy-chọn).
 - Bấm **Download** để tải file về.
+
+## Tùy chọn
+
+Bấm biểu tượng của tiện ích trên thanh công cụ Chrome để chọn nơi mở file. Nếu
+không thấy biểu tượng, hãy bấm biểu tượng mảnh ghép trước.
+
+- **In a new tab** (trong tab mới, mặc định)
+- **On top of Chat** (ngay trên Chat): nhấn `Esc` hoặc bấm **Close** để quay lại
+  Chat, hoặc bấm **Open in new tab** để chuyển file sang tab riêng.
 
 ## Cài đặt
 
@@ -22,14 +31,27 @@ Nếu không có tiện ích này, khi bấm vào file `.html` trong Chat, bạn
    `manifest.json`.
 5. Tải lại tất cả các tab Google Chat đang mở.
 
+Nếu Chrome báo **Manifest file is missing or unreadable**, bạn đã chọn thư mục bên
+ngoài. Khi giải nén, có thể có một thư mục nằm trong thư mục khác, nên hãy chọn
+thư mục bên trong.
+
 Nếu không thấy nút **Load unpacked** hoặc nút này bị chặn, có thể công ty đang
 quản lý Chrome của bạn. Hãy hỏi bộ phận IT.
 
 ## Cập nhật
 
-1. Tải lại file ZIP và thay thế các file trong thư mục cũ.
-2. Mở `chrome://extensions` và bấm biểu tượng tải lại trên tiện ích.
-3. Tải lại tất cả các tab Google Chat đang mở.
+1. [Tải lại file ZIP](https://github.com/Annongkhanh/html-preview-for-google-chat/archive/refs/heads/main.zip)
+   và giải nén ở một nơi khác, **không** giải nén vào bên trong thư mục cũ.
+2. Xóa thư mục cũ, tức là thư mục bạn đã chọn khi cài đặt. Để tìm thư mục này, mở
+   `chrome://extensions`, bấm **Details** (Chi tiết) trên tiện ích và xem mục **Loaded
+   from**.
+3. Đặt thư mục mới vào đúng vị trí cũ, với đúng tên cũ. File `manifest.json` phải nằm
+   ngay bên trong thư mục này.
+4. Trong `chrome://extensions`, bấm biểu tượng tải lại trên tiện ích và kiểm tra xem
+   số phiên bản đã thay đổi chưa.
+5. Tải lại tất cả các tab Google Chat đang mở.
+
+Nếu bạn cài đặt bằng `git clone`, hãy chạy `git pull` thay cho các bước 1 đến 3.
 
 ## An toàn
 
@@ -52,7 +74,7 @@ của file trong bộ nhớ cho đến khi bạn đóng Chrome.
 | `drive.google.com` | Tải nội dung file, vì Chat hiển thị file qua trình xem của Drive |
 | `*.usercontent.google.com`, `*.googleusercontent.com` | Tải nội dung file khi Chat lưu file ở đó |
 | `downloads` | Hiển thị file `.html` từ Chat thay vì tải về máy |
-| `storage` | Chuyển tên và địa chỉ file đến trang xem trước |
+| `storage` | Lưu tùy chọn của bạn, đồng thời chuyển tên và địa chỉ file đến trang xem trước |
 
 ## Hạn chế
 

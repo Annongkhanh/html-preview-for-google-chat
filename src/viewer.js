@@ -34,11 +34,26 @@ if (file) {
     render(html);
   } catch (error) {
     console.error(error);
-    $('google').hidden = !(isOverlay && file.clicked);
+    $('google').hidden = !file.chatTab;
+    if (!isOverlay) $('google').onclick = returnToGooglePreview;
     $('status').textContent = `Could not load this file (${error.message}). Use the buttons above instead.`;
   }
 } else {
   $('status').textContent = 'This preview has expired. Open the file from Google Chat again.';
+}
+
+// Used when this page is a tab: goes back to Chat and closes this tab.
+async function returnToGooglePreview() {
+  try {
+    const { windowId } = await chrome.tabs.update(file.chatTab, { active: true });
+    await chrome.windows.update(windowId, { focused: true });
+    await chrome.tabs.sendMessage(file.chatTab, { googlePreview: file.thumbnail ?? file.url });
+    const { id } = await chrome.tabs.getCurrent();
+    await chrome.tabs.remove(id);
+  } catch (error) {
+    console.warn(error); // e.g. the Chat tab was closed or reloaded
+    $('status').textContent = 'Open the file from Google Chat again.';
+  }
 }
 
 function offerDownload(download) {

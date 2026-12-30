@@ -5,10 +5,19 @@
 A Chrome extension that shows `.html` files in Google Chat as rendered pages.
 Without it, clicking an `.html` file in Chat shows its source code.
 
-- Click an `.html` file to open it on top of Chat, in the same tab.
-- Press `Esc` or click **Close** to go back.
-- Click **Open in new tab** to view the file in its own tab.
+- Click an `.html` file to open it in a new tab.
+- If you prefer to stay in Chat, you can open files on top of it instead. See
+  [Settings](#settings).
 - Click **Download** to save the file.
+
+## Settings
+
+Click the extension's icon in the Chrome toolbar to choose where files open. If
+you don't see the icon, click the puzzle piece icon first.
+
+- **In a new tab** (default)
+- **On top of Chat**: press `Esc` or click **Close** to go back to Chat, or click
+  **Open in new tab** to move the file to its own tab.
 
 ## Install
 
@@ -20,14 +29,26 @@ Without it, clicking an `.html` file in Chat shows its source code.
 4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
 5. Reload every open Google Chat tab.
 
+If Chrome says **Manifest file is missing or unreadable**, you chose the outer
+folder. Unzipping can create a folder inside a folder, so choose the inner one.
+
 If **Load unpacked** is missing or blocked, your company may manage your Chrome.
 Ask your IT team.
 
 ## Update
 
-1. Download the ZIP again and replace the files in the same folder.
-2. Open `chrome://extensions` and click the reload icon on the extension.
-3. Reload every open Google Chat tab.
+1. [Download the ZIP](https://github.com/Annongkhanh/html-preview-for-google-chat/archive/refs/heads/main.zip)
+   again and unzip it somewhere else, **not** inside the old folder.
+2. Delete the old folder, the one you chose when installing. To find it, open
+   `chrome://extensions`, click **Details** on the extension and look for **Loaded
+   from**.
+3. Put the new folder in the same place, with the same name. `manifest.json` must be
+   directly inside it.
+4. In `chrome://extensions`, click the reload icon on the extension and check that the
+   version number has changed.
+5. Reload every open Google Chat tab.
+
+If you installed it with `git clone`, run `git pull` instead of steps 1 to 3.
 
 ## Safety
 
@@ -50,7 +71,7 @@ name and address in memory until you close Chrome.
 | `drive.google.com` | Load the file, because Chat shows files through Drive's viewer |
 | `*.usercontent.google.com`, `*.googleusercontent.com` | Load the file when Chat serves it from there |
 | `downloads` | Show an `.html` file from Chat instead of downloading it |
-| `storage` | Pass the file's name and address to the preview |
+| `storage` | Remember your setting, and pass the file's name and address to the preview |
 
 ## Limitations
 

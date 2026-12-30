@@ -45,6 +45,9 @@ function findFile(target) {
   if (name) return { chip, file: { name, ...best.source } };
 }
 
+// Clicked files, so that a preview in another tab can return to Google's preview.
+const clickedChips = new Map();
+
 async function onActivate(event) {
   // After an update, this old script stays in the tab until Chat is reloaded.
   if (!chrome.runtime?.id) return;
@@ -57,9 +60,12 @@ async function onActivate(event) {
   event.stopImmediatePropagation();
 
   const openGooglePreview = () => match.chip.click();
+  clickedChips.set(match.file.thumbnail ?? match.file.url, match.chip);
   try {
-    const viewerUrl = await chrome.runtime.sendMessage({ preview: match.file });
-    if (!(await openOverlay(viewerUrl, openGooglePreview))) openGooglePreview();
+    const { viewerUrl, error } = await chrome.runtime.sendMessage({ preview: match.file });
+    if (error) throw new Error(error);
+    // Without an address, the file was opened in a new tab.
+    if (viewerUrl && !(await openOverlay(viewerUrl, openGooglePreview))) openGooglePreview();
   } catch (error) {
     console.warn('HTML preview failed:', error); // e.g. the extension was just updated
     openGooglePreview();
@@ -69,8 +75,12 @@ async function onActivate(event) {
 addEventListener('click', onActivate, true);
 addEventListener('keydown', onActivate, true);
 
-// Downloads caught by background.js are shown here too.
-chrome.runtime.onMessage.addListener(({ viewerUrl }, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener(({ viewerUrl, googlePreview }, sender, sendResponse) => {
+  if (googlePreview) {
+    clickedChips.get(googlePreview)?.click();
+    return;
+  }
+  // Downloads caught by background.js are shown here too.
   openOverlay(viewerUrl).then(sendResponse);
   return true;
 });

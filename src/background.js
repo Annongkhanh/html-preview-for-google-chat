@@ -19,8 +19,20 @@ async function createViewer(file) {
   return chrome.runtime.getURL(`src/viewer.html?id=${id}`);
 }
 
+// Opens a new tab, unless the user prefers files on top of Chat. In that case,
+// returns the address to show there.
+async function openPreview(file) {
+  const viewerUrl = await createViewer(file);
+  const { openIn } = await chrome.storage.local.get({ openIn: 'tab' });
+  if (openIn === 'chat') return viewerUrl;
+  await chrome.tabs.create({ url: viewerUrl });
+}
+
 chrome.runtime.onMessage.addListener(({ preview }, sender, sendResponse) => {
-  createViewer({ ...preview, clicked: true }).then(sendResponse);
+  openPreview({ ...preview, chatTab: sender.tab.id }).then(
+    (viewerUrl) => sendResponse({ viewerUrl }),
+    (error) => sendResponse({ error: error.message }),
+  );
   return true;
 });
 
@@ -58,8 +70,8 @@ async function showInChat(viewerUrl) {
 
 async function previewDownload(item) {
   const name = item.filename.split(/[\\/]/).pop();
-  const viewerUrl = await createViewer({ name, url: item.url });
-  if (!(await showInChat(viewerUrl))) await chrome.tabs.create({ url: viewerUrl });
+  const viewerUrl = await openPreview({ name, url: item.url });
+  if (viewerUrl && !(await showInChat(viewerUrl))) await chrome.tabs.create({ url: viewerUrl });
   // Cancel last: if anything above fails, the normal download still happens.
   await chrome.downloads.cancel(item.id);
   await chrome.downloads.erase({ id: item.id });
