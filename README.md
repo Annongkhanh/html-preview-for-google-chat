@@ -9,10 +9,22 @@ Without it, clicking an `.html` file in Chat shows its source code.
 
 ## Install
 
-1. Download this repository and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the folder.
-4. Reload every open Google Chat tab. Do this after each update too.
+1. [Download the ZIP](https://github.com/Annongkhanh/html-preview-for-google-chat/archive/refs/heads/main.zip)
+   and unzip it.
+2. Move the folder somewhere permanent. Chrome runs the extension from this
+   folder, so it stops working if you move or delete it.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+5. Reload every open Google Chat tab.
+
+If **Load unpacked** is missing or blocked, your company may manage your Chrome.
+Ask your IT team.
+
+## Update
+
+1. Download the ZIP again and replace the files in the same folder.
+2. Open `chrome://extensions` and click the reload icon on the extension.
+3. Reload every open Google Chat tab.
 
 ## Safety
 
