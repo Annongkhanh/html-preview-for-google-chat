@@ -16,7 +16,7 @@ const isReadable = (url) =>
 async function createViewer(file) {
   const id = crypto.randomUUID();
   await chrome.storage.session.set({ [id]: file });
-  return chrome.runtime.getURL(`viewer.html?id=${id}`);
+  return chrome.runtime.getURL(`src/viewer.html?id=${id}`);
 }
 
 chrome.runtime.onMessage.addListener(({ preview }, sender, sendResponse) => {
