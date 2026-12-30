@@ -62,8 +62,9 @@ scripts, forms and internet access.
 ## Privacy
 
 The extension collects nothing and has no server. It loads the file you click
-from Google, using the account you are signed in to, and keeps the file's
-name and address in memory until you close Chrome.
+from Google, using the account you are signed in to. It keeps the file's name and
+address on your computer for 30 days, so that preview tabs still work after Chrome
+restarts. It never stores the file itself, unless you download it.
 
 | Permission | Why it is needed |
 | --- | --- |

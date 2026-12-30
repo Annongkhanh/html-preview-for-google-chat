@@ -65,8 +65,9 @@ có script, biểu mẫu và quyền truy cập internet.
 ## Quyền riêng tư
 
 Tiện ích không thu thập dữ liệu và không có máy chủ riêng. Tiện ích tải file bạn
-bấm vào từ Google bằng tài khoản bạn đang đăng nhập, và chỉ giữ tên cùng địa chỉ
-của file trong bộ nhớ cho đến khi bạn đóng Chrome.
+bấm vào từ Google bằng tài khoản bạn đang đăng nhập. Tên và địa chỉ của file được
+lưu trên máy của bạn trong 30 ngày, để tab xem trước vẫn hoạt động sau khi Chrome
+khởi động lại. Tiện ích không bao giờ lưu nội dung file, trừ khi bạn tải file về.
 
 | Quyền | Lý do cần |
 | --- | --- |

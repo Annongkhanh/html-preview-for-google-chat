@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HTML Preview for Google Chat",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Click an .html file in Google Chat to see the rendered page instead of its source code.",
   "permissions": ["downloads", "storage"],
   "host_permissions": [

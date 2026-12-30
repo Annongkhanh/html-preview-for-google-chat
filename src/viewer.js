@@ -21,8 +21,8 @@ if (isOverlay) {
   tellChat('ready');
 }
 
-const id = new URLSearchParams(location.search).get('id') ?? '';
-const { [id]: file } = await chrome.storage.session.get(id);
+const key = `file:${new URLSearchParams(location.search).get('id')}`;
+const { [key]: file } = await chrome.storage.local.get(key);
 
 if (file) {
   document.title = file.name;
@@ -45,9 +45,12 @@ if (file) {
 // Used when this page is a tab: goes back to Chat and closes this tab.
 async function returnToGooglePreview() {
   try {
+    // Ask first: after a restart, this tab number may belong to another page.
+    const googlePreview = file.thumbnail ?? file.url;
+    const opened = await chrome.tabs.sendMessage(file.chatTab, { googlePreview });
+    if (!opened) throw new Error('The file is no longer on the Chat page');
     const { windowId } = await chrome.tabs.update(file.chatTab, { active: true });
     await chrome.windows.update(windowId, { focused: true });
-    await chrome.tabs.sendMessage(file.chatTab, { googlePreview: file.thumbnail ?? file.url });
     const { id } = await chrome.tabs.getCurrent();
     await chrome.tabs.remove(id);
   } catch (error) {

@@ -14,9 +14,20 @@ const isReadable = (url) =>
 
 // file: { name, url } or { name, thumbnail }. See chat.js.
 async function createViewer(file) {
+  await removeOldFiles();
   const id = crypto.randomUUID();
-  await chrome.storage.session.set({ [id]: file });
+  await chrome.storage.local.set({ [`file:${id}`]: { ...file, openedAt: Date.now() } });
   return chrome.runtime.getURL(`src/viewer.html?id=${id}`);
+}
+
+// Names and addresses are kept for a while so that preview tabs still work after
+// Chrome restarts. The files themselves are never stored.
+const KEEP_FILES_MS = 30 * 24 * 60 * 60 * 1000;
+
+async function removeOldFiles() {
+  const saved = await chrome.storage.local.get();
+  const isOld = (key) => key.startsWith('file:') && Date.now() - saved[key].openedAt > KEEP_FILES_MS;
+  await chrome.storage.local.remove(Object.keys(saved).filter(isOld));
 }
 
 // Opens a new tab, unless the user prefers files on top of Chat. In that case,

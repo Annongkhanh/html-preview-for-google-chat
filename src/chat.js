@@ -77,7 +77,9 @@ addEventListener('keydown', onActivate, true);
 
 chrome.runtime.onMessage.addListener(({ viewerUrl, googlePreview }, sender, sendResponse) => {
   if (googlePreview) {
-    clickedChips.get(googlePreview)?.click();
+    const chip = clickedChips.get(googlePreview);
+    sendResponse(Boolean(chip?.isConnected));
+    chip?.click();
     return;
   }
   // Downloads caught by background.js are shown here too.
