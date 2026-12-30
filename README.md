@@ -46,3 +46,7 @@ name and address in memory until you close Chrome.
   Google update can break it.
 
 This project is not affiliated with or endorsed by Google.
+
+## Licence
+
+[MIT](LICENSE)
