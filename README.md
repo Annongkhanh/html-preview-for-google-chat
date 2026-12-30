@@ -1,5 +1,7 @@
 # HTML Preview for Google Chat
 
+**English** | [Tiếng Việt](README.vi.md)
+
 A Chrome extension that shows `.html` files in Google Chat as rendered pages.
 Without it, clicking an `.html` file in Chat shows its source code.
 

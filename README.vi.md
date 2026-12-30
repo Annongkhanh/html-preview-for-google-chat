@@ -1,0 +1,68 @@
+# HTML Preview for Google Chat
+
+[English](README.md) | **Tiếng Việt**
+
+Tiện ích Chrome giúp hiển thị file `.html` trong Google Chat thành trang web hoàn chỉnh.
+Nếu không có tiện ích này, khi bấm vào file `.html` trong Chat, bạn chỉ thấy mã nguồn.
+
+- Bấm vào file `.html` để mở ngay trên Chat, trong cùng một tab.
+- Nhấn `Esc` hoặc bấm **Close** để quay lại.
+- Bấm **Download** để tải file về.
+
+## Cài đặt
+
+1. [Tải file ZIP](https://github.com/Annongkhanh/html-preview-for-google-chat/archive/refs/heads/main.zip)
+   và giải nén.
+2. Chuyển thư mục đến một nơi cố định. Chrome chạy tiện ích từ thư mục này, nên
+   tiện ích sẽ ngừng hoạt động nếu bạn di chuyển hoặc xóa thư mục.
+3. Mở `chrome://extensions` và bật **Developer mode** (Chế độ dành cho nhà phát
+   triển) ở góc trên bên phải.
+4. Bấm **Load unpacked** (Tải tiện ích đã giải nén) và chọn thư mục có chứa file
+   `manifest.json`.
+5. Tải lại tất cả các tab Google Chat đang mở.
+
+Nếu không thấy nút **Load unpacked** hoặc nút này bị chặn, có thể công ty đang
+quản lý Chrome của bạn. Hãy hỏi bộ phận IT.
+
+## Cập nhật
+
+1. Tải lại file ZIP và thay thế các file trong thư mục cũ.
+2. Mở `chrome://extensions` và bấm biểu tượng tải lại trên tiện ích.
+3. Tải lại tất cả các tab Google Chat đang mở.
+
+## An toàn
+
+**Chỉ mở file từ người bạn tin tưởng.** File được chạy như một trang web đầy đủ,
+có script, biểu mẫu và quyền truy cập internet.
+
+- File không thể đọc tin nhắn, cookie hay tài khoản Google của bạn.
+- File có thể hiển thị biểu mẫu đăng nhập giả. Không bao giờ nhập mật khẩu vào file.
+- File có thể báo cho người gửi biết rằng bạn đã mở nó.
+
+## Quyền riêng tư
+
+Tiện ích không thu thập dữ liệu và không có máy chủ riêng. Tiện ích tải file bạn
+bấm vào từ Google bằng tài khoản bạn đang đăng nhập, và chỉ giữ tên cùng địa chỉ
+của file trong bộ nhớ cho đến khi bạn đóng Chrome.
+
+| Quyền | Lý do cần |
+| --- | --- |
+| `chat.google.com` | Nhận biết khi bạn bấm vào file `.html` và hiển thị bản xem trước |
+| `drive.google.com` | Tải nội dung file, vì Chat hiển thị file qua trình xem của Drive |
+| `*.usercontent.google.com`, `*.googleusercontent.com` | Tải nội dung file khi Chat lưu file ở đó |
+| `downloads` | Hiển thị file `.html` từ Chat thay vì tải về máy |
+| `storage` | Chuyển tên và địa chỉ file đến trang xem trước |
+
+## Hạn chế
+
+- Hoạt động trên `chat.google.com`. Với Chat trong Gmail, chỉ những file được bấm
+  tải về mới được hiển thị, trong một tab mới.
+- Các file dùng `localStorage` hoặc cookie có thể không hoạt động.
+- Tiện ích dựa vào những phần của Google Chat và Drive không phải là API công
+  khai, nên có thể bị lỗi khi Google cập nhật.
+
+Dự án này không liên kết với Google và không được Google chứng thực.
+
+## Giấy phép
+
+[MIT](LICENSE)
